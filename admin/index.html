@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Павел Ласточкин | Трансформация личности</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Raleway:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/dragula@3.7.2/dist/dragula.min.css">
+</head>
+<body>
+    <!-- Режим редактора -->
+    <div id="editor-panel" style="display: none;">
+        <div class="editor-header">
+            <h3>Режим конструктора</h3>
+            <div class="editor-actions">
+                <button id="add-text-block" class="editor-btn">Добавить текст</button>
+                <button id="add-image-block" class="editor-btn">Добавить изображение</button>
+                <button id="add-video-block" class="editor-btn">Добавить видео</button>
+                <button id="save-content" class="editor-btn btn-accent">Сохранить</button>
+                <button id="exit-editor" class="editor-btn btn-outline">Выйти</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-dove"></i>
+                Павел <span>Ласточкин</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#about">Обо мне</a></li>
+                    <li><a href="#products">Программы</a></li>
+                    <li><a href="#community">Сообщество</a></li>
+                    <li><a href="#referral">Рефералка</a></li>
+                    <li><a href="#soon">Новинка</a></li>
+                    <li><a href="#upload">Медиа</a></li>
+                </ul>
+            </nav>
+            <div class="header-btns">
+                <div class="user-menu" id="user-menu" style="display: none;">
+                    <div class="user-avatar" id="user-avatar">П</div>
+                    <div class="user-dropdown">
+                        <a href="#" id="profile-link">Личный кабинет</a>
+                        <a href="#" id="purchases-link">Мои курсы</a>
+                        <a href="#" id="balance-link">Баланс: 0₽</a>
+                        <a href="#" id="admin-link" style="display: none;">Админ-панель</a>
+                        <a href="#" id="editor-link">Режим конструктора</a>
+                        <a href="#" id="logout-link">Выйти</a>
+                    </div>
+                </div>
+                <a href="https://t.me/yourchannel" class="btn btn-outline" id="tg-btn">
+                    <i class="fab fa-telegram"></i> Telegram
+                </a>
+                <a href="#" class="btn" id="login-btn">
+                    <i class="fas fa-user"></i> Войти
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основное содержимое -->
+    <div id="main-content">
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Трансформация <span>личности</span> без границ</h1>
+                    <p>Соединяю физику, духовность, психологию и эзотерику в единую систему развития. Перестаньте противопоставлять - начните интегрировать!</p>
+                    <div class="hero-btns">
+                        <a href="#products" class="btn btn-accent">
+                            <i class="fas fa-gem"></i> Выбрать программу
+                        </a>
+                        <a href="https://t.me/yourchannel" class="btn">
+                            <i class="fab fa-telegram"></i> Мой канал
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Трансформация личности">
+                </div>
+            </div>
+        </section>
+
+        <!-- Остальные секции (About, Community, Products, Referral, Coming Soon) -->
+        <!-- Код этих секций остается таким же, как в предыдущей версии -->
+        
+        <!-- Секция загрузки медиа -->
+        <section class="upload-section" id="upload">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Загрузка медиафайлов</h2>
+                    <p>Загружайте изображения и видео для использования на сайте</p>
+                </div>
+                
+                <div class="upload-container">
+                    <div class="upload-options">
+                        <div class="upload-card" id="upload-image">
+                            <i class="fas fa-image fa-3x"></i>
+                            <h3>Загрузить изображение</h3>
+                            <p>JPG, PNG или GIF до 10MB</p>
+                            <input type="file" id="image-upload" accept="image/*" style="display: none;">
+                        </div>
+                        
+                        <div class="upload-card" id="upload-video">
+                            <i class="fas fa-video fa-3x"></i>
+                            <h3>Загрузить видео</h3>
+                            <p>MP4 или WebM до 50MB</p>
+                            <input type="file" id="video-upload" accept="video/*" style="display: none;">
+                        </div>
+                    </div>
+                    
+                    <div class="uploaded-files">
+                        <h3>Загруженные файлы</h3>
+                        <div class="files-grid" id="files-grid">
+                            <p>Файлы не загружены</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer>
+            <!-- Код футера остается таким же -->
+        </footer>
+    </div>
+
+    <!-- Модальные окна (логин, регистрация, платежи и т.д.) -->
+    <!-- Код модальных окон остается таким же -->
+
+    <!-- Подключение скриптов -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dragula@3.7.2/dist/dragula.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    <script src="assets/js/firebase.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/editor.js"></script>
+</body>
+</html>

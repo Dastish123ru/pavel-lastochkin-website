@@ -1,0 +1,28 @@
+[build]
+  publish = "."
+  command = "echo 'No build command specified'"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/uploads/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+
+[functions]
+  directory = "netlify/functions"
+
+# Настройки для обработки форм
+[forms]
+  [forms.honeypot]
+    enabled = true
+    field_name = "phone"
+
+# Настройки для обработки загрузок
+[[redirects]]
+  from = "/uploads/:file"
+  to = "/.netlify/functions/uploads/:file"
+  status = 200
